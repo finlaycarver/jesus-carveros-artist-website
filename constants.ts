@@ -1,15 +1,96 @@
-import { NavItem } from './types';
+import { NavItem, SubNavEntry } from './types';
 
 export const NAVIGATION: NavItem[] = [
   { id: 'nav-films', label: 'Films', path: '/films', row: 1 },
   { id: 'nav4', label: 'Exhibitions', path: '/exhibitions', row: 1 },
   { id: 'nav2', label: 'Portraits', path: '/portraits', row: 1 },
   { id: 'nav9', label: 'Writings', path: '/writings', row: 1 },
+  { id: 'nav-radio', label: 'Radio', path: '/radio', row: 1 },
   { id: 'nav5', label: 'Work', path: '/work', row: 2 },
   { id: 'nav1', label: 'Photographs', path: '/photographs', row: 2 },
   { id: 'nav-arch', label: 'Architecture', path: '/architecture', row: 2 },
   { id: 'nav-recordings', label: 'Recordings', path: '/recordings', row: 2 },
   { id: 'nav10', label: 'Jesus', path: '/biography', row: 2 },
+];
+
+export const FILMS = [
+  { slug: 'going-anywhere-nice', title: '"Are you going anywhere nice on holiday?"', videoId: 'pdyUuBfRrCw' },
+  { slug: 'dance-to-classical-music', title: '"I like to dance to classical music in slow motion"', videoId: 'VN-2wWdMx2k' },
+  { slug: 'no-idea-what-will-happen', title: '"I have no idea what will happen to me"', videoId: 'ixAvgIqtxFY' },
+  {
+    slug: 'submission',
+    title: '"Submission"',
+    blobVideo: 'https://q5uere11mbgam1g1.public.blob.vercel-storage.com/films/Submission.mp4',
+    poster: 'https://q5uere11mbgam1g1.public.blob.vercel-storage.com/films/submission-thumb.jpg',
+  },
+];
+
+/*
+  Sub-menus shown directly under their section in the left-hand menu.
+  Keyed by the top-level nav path. The first item is the default page
+  for that section, so it shows as active on the section's root URL.
+  `note` is optional small text shown under the section (e.g. credits).
+*/
+export const SUBNAV: Record<string, SubNavEntry> = {
+  '/films': {
+    items: FILMS.map(f => ({ label: f.title.replace(/"/g, ''), path: `/films/${f.slug}` })),
+  },
+  '/exhibitions': {
+    items: [
+      { label: 'Common Ground', path: '/exhibitions/common-ground' },
+      { label: 'Ordered Chaos', path: '/exhibitions/ordered-chaos' },
+      { label: 'Transformation', path: '/exhibitions/transformation' },
+      { label: 'Subterranea', path: '/exhibitions/subterranea' },
+      { label: 'Jesus Loves', path: '/exhibitions/jesus-loves' },
+    ],
+  },
+  '/portraits': {
+    items: [
+      { label: 'Mexican Wrestler One', path: '/portraits/mexican-wrestler-one' },
+      { label: 'Mexican Wrestler Two', path: '/portraits/mexican-wrestler-two' },
+      { label: 'Mexican Wrestler Three', path: '/portraits/mexican-wrestler-three' },
+    ],
+    note: ['All portraits by Roderick Field'],
+  },
+  '/work': {
+    items: [
+      { label: 'I Really Love', path: '/work/i-really-love' },
+      { label: 'But I Love You', path: '/work/but-i-love-you' },
+      { label: 'ADHD', path: '/work/adhd' },
+      { label: 'Be Present', path: '/work/be-present' },
+      { label: 'Me', path: '/work/me' },
+      { label: 'Punk Plates', path: '/work/punk-plates' },
+      { label: 'Trip', path: '/work/trip' },
+      { label: 'Being Born', path: '/work/being-born' },
+    ],
+  },
+  '/photographs': {
+    items: [],
+    note: ['Jesus loves these photos', 'He took lots of them himself and chose the others'],
+  },
+  '/architecture': {
+    items: [
+      { label: 'Duneland', path: '/architecture/duneland' },
+      { label: 'Larkrise', path: '/architecture/larkrise' },
+      { label: 'Tide View', path: '/architecture/tide-view' },
+    ],
+  },
+  '/biography': {
+    items: [
+      { label: 'Bio', path: '/biography' },
+      { label: 'Structural Subversion', path: '/biography/structural-subversion' },
+      { label: 'Contact', path: '/biography/contact' },
+    ],
+  },
+};
+
+export const RADIO = [
+  {
+    id: 'resonance-everyone-is-invited-2026-10-29',
+    title: 'Everyone Is Invited',
+    meta: 'Resonance FM — 29 October 2026',
+    mixcloudPath: '/Resonance/everyone-is-invited-29th-october-2026/',
+  },
 ];
 
 export const SIDEBAR_MAP: Record<string, string[]> = {

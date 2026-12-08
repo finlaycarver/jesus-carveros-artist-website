@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 const EXHIBITION_VIDEOS: Record<string, string[]> = {
   'common-ground': ['5HyT3YN89Fk'],
@@ -212,13 +212,10 @@ const Exhibitions: React.FC = () => {
   }, []);
 
   const location = useLocation();
-  const isRootExhibitions = location.pathname === '/exhibitions';
   const isOrderedChaos = location.pathname === '/exhibitions/ordered-chaos';
   const isTransformation = location.pathname === '/exhibitions/transformation';
   const isSubterranea = location.pathname === '/exhibitions/subterranea';
   const isJesusLoves = location.pathname === '/exhibitions/jesus-loves';
-  const isCommonGround =
-    location.pathname === '/exhibitions/common-ground' || isRootExhibitions;
 
   let activeKey = 'common-ground';
   if (isOrderedChaos) activeKey = 'ordered-chaos';
@@ -237,53 +234,7 @@ const Exhibitions: React.FC = () => {
 
   return (
     <div id="cat_main">
-      <div id="cat_left">
-        <div className="pt-7">
-          <ul className="cat-list">
-            <li>
-              <Link
-                to="/exhibitions/common-ground"
-                className={isCommonGround ? 'active' : ''}
-              >
-                COMMON GROUND
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/exhibitions/ordered-chaos"
-                className={isOrderedChaos ? 'active' : ''}
-              >
-                ORDERED CHAOS
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/exhibitions/transformation"
-                className={isTransformation ? 'active' : ''}
-              >
-                TRANSFORMATION
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/exhibitions/subterranea"
-                className={isSubterranea ? 'active' : ''}
-              >
-                SUBTERRANEA
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/exhibitions/jesus-loves"
-                className={isJesusLoves ? 'active' : ''}
-              >
-                JESUS LOVES
-              </Link>
-            </li>
-          </ul>
-        </div>
-      </div>
-
+      <div id="cat_left"></div>
       <div id="cat_right" className="flex-1">
         <h1 className="sr-only">Exhibitions</h1>
         <div

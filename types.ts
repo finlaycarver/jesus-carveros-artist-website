@@ -12,3 +12,13 @@ export interface Artwork {
   year: string;
   imageUrl: string;
 }
+
+export interface SubNavItem {
+  label: string;
+  path: string;
+}
+
+export interface SubNavEntry {
+  items: SubNavItem[];
+  note?: string[];
+}

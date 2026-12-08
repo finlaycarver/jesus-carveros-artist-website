@@ -10,6 +10,8 @@ import Writings from './pages/Writings';
 import Architecture from './pages/Architecture';
 import Recordings from './pages/Recordings';
 import Films from "./pages/Films";
+import Radio from "./pages/Radio";
+import StructuralSubversion from "./pages/StructuralSubversion";
 
 const ScrollToTop: React.FC = () => {
   const location = useLocation();
@@ -82,7 +84,10 @@ const App: React.FC = () => {
             <Route path="/writings" element={<Writings />} />
             <Route path="/recordings" element={<Recordings />} />
             <Route path="/films" element={<Films />} />
+            <Route path="/films/:slug" element={<Films />} />
+            <Route path="/radio" element={<Radio />} />
             <Route path="/biography" element={<Bio />} />
+            <Route path="/biography/structural-subversion" element={<StructuralSubversion />} />
             <Route path="/biography/contact" element={<Contact />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<div style={{ padding: '40px' }}><h1 style={{ fontSize: '12px', marginBottom: '12px' }}>Page not found</h1><p style={{ fontSize: '12px' }}>The page you’re looking for does not exist.</p></div>} />

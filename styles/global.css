@@ -41,6 +41,15 @@ body {
   left: 60px;
   width: 260px;
   z-index: 1000;
+  /* Sub-menus open under the active section, so let a tall menu scroll on short screens */
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding-bottom: 40px;
+}
+
+#menu::-webkit-scrollbar {
+  display: none;
 }
 
 .header-inner {
@@ -121,6 +130,52 @@ body {
 
 .nav-link:hover, .nav-link.active {
   color: #000000;
+}
+
+/* Sub-menu shown directly under the active section in the left-hand menu */
+.sub-nav {
+  padding: 14px 0 6px 14px;
+  pointer-events: auto;
+}
+
+.sub-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sub-nav-list a {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #bdbdbd;
+  text-decoration: none;
+  display: block;
+  line-height: 1.35;
+  max-width: 230px;
+  transition: color 0.2s ease;
+}
+
+.sub-nav-list a:hover,
+.sub-nav-list a.active {
+  color: #000000;
+}
+
+.sub-nav-note {
+  margin: 0;
+  max-width: 230px;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  color: #000000;
+}
+
+.sub-nav-list + .sub-nav-note {
+  margin-top: 18px;
 }
 
 /* Gallery Layout */
@@ -246,6 +301,16 @@ body {
 
   .cat-list {
     margin-top: 20px;
+  }
+
+  #cat_left:empty {
+    display: none;
+  }
+
+  #menu {
+    max-height: none;
+    overflow: visible;
+    padding-bottom: 12px;
   }
 
   .cat-list a {

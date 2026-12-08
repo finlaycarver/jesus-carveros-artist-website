@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { NAVIGATION, ARTWORKS } from '../constants';
+import { NAVIGATION, ARTWORKS, SUBNAV } from '../constants';
 
 const PATH_TO_ARTWORK_KEYS: Record<string, string[]> = {
   '/photographs': ['photographs'],
@@ -36,17 +36,56 @@ export const NavigationLinks: React.FC<NavigationLinksProps> = ({ vertical = fal
     return (
       <div className="nav-container nav-vertical">
         <ul className="nav-row">
-          {NAVIGATION.map(item => (
-            <li key={item.id}>
-              <Link
-                to={item.path}
-                className={`nav-link ${location.pathname.startsWith(item.path) ? 'active' : ''}`}
-                onMouseEnter={() => preloadGallery(item.path)}
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
+          {NAVIGATION.map(item => {
+            const isActive = location.pathname.startsWith(item.path);
+            const sub = isActive ? SUBNAV[item.path] : undefined;
+            return (
+              <li key={item.id}>
+                <Link
+                  to={item.path}
+                  className={`nav-link ${isActive ? 'active' : ''}`}
+                  aria-current={location.pathname === item.path ? 'page' : undefined}
+                  onMouseEnter={() => preloadGallery(item.path)}
+                >
+                  {item.label}
+                </Link>
+                {sub && (sub.items.length > 0 || sub.note) && (
+                  <div className="sub-nav">
+                    {sub.items.length > 0 && (
+                      <ul className="sub-nav-list">
+                        {sub.items.map((subItem, index) => {
+                          const subActive =
+                            location.pathname === subItem.path ||
+                            (location.pathname === item.path && index === 0);
+                          return (
+                            <li key={subItem.path}>
+                              <Link
+                                to={subItem.path}
+                                className={subActive ? 'active' : ''}
+                                aria-current={subActive ? 'page' : undefined}
+                              >
+                                {subItem.label}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                    {sub.note && (
+                      <p className="sub-nav-note">
+                        {sub.note.map((line, i) => (
+                          <React.Fragment key={i}>
+                            {i > 0 && <br />}
+                            {line}
+                          </React.Fragment>
+                        ))}
+                      </p>
+                    )}
+                  </div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
     );

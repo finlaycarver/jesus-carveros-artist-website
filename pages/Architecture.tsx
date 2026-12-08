@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { ARTWORKS } from '../constants';
 import GalleryItem from '../components/GalleryItem';
 import Lightbox from '../components/Lightbox';
@@ -51,37 +51,7 @@ const Architecture: React.FC = () => {
 
   return (
     <div id="cat_main">
-      <div id="cat_left">
-        <div className="pt-7">
-          <ul className="cat-list">
-            <li>
-              <Link 
-                to="/architecture/duneland" 
-                className={(location.pathname === '/architecture/duneland' || isRootArchitecture) ? 'active' : ''}
-              >
-                DUNELAND
-              </Link>
-            </li>
-            <li>
-              <Link 
-                to="/architecture/larkrise" 
-                className={location.pathname === '/architecture/larkrise' ? 'active' : ''}
-              >
-                LARKRISE
-              </Link>
-            </li>
-            <li>
-              <Link 
-                to="/architecture/tide-view" 
-                className={location.pathname === '/architecture/tide-view' ? 'active' : ''}
-              >
-                TIDE VIEW
-              </Link>
-            </li>
-          </ul>
-        </div>
-      </div>
-
+      <div id="cat_left"></div>
       <div id="cat_right" className="flex-1">
         <h1 className="sr-only">Architecture</h1>
         {artworks.length > 0 ? (
