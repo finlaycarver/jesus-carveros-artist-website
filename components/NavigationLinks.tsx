@@ -1,28 +1,20 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NAVIGATION, ARTWORKS, SUBNAV } from '../constants';
+import { thumbFor, preload } from '../lib/images';
 
 const PATH_TO_ARTWORK_KEYS: Record<string, string[]> = {
   '/photographs': ['photographs'],
   '/work': ['i-really-love', 'but-i-love-you', 'adhd', 'be-present', 'me', 'punk-plates', 'trip', 'being-born'],
   '/portraits': ['mexican-wrestler-one', 'mexican-wrestler-two', 'mexican-wrestler-three'],
   '/architecture': ['architecture-duneland', 'architecture-larkrise', 'architecture-tide-view'],
-  '/exhibitions': ['ordered-chaos'],
 };
 
-const preloaded = new Set<string>();
-
+// Hovering a menu item moves that section's thumbnails to the front of the queue.
 function preloadGallery(path: string) {
   const keys = PATH_TO_ARTWORK_KEYS[path];
   if (!keys) return;
-  keys.forEach(key => {
-    (ARTWORKS[key] ?? []).forEach(art => {
-      if (preloaded.has(art.imageUrl)) return;
-      preloaded.add(art.imageUrl);
-      const img = new Image();
-      img.src = art.imageUrl;
-    });
-  });
+  preload(keys.flatMap(key => (ARTWORKS[key] ?? []).map(art => thumbFor(art.imageUrl))), { priority: true });
 }
 
 interface NavigationLinksProps {

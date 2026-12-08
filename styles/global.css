@@ -358,16 +358,21 @@ body {
   object-fit: cover;
   object-position: center top;
   display: block;
-  opacity: 0;
   transition: opacity 0.35s ease, transform 0.3s ease;
   transform: scale(1);
 }
 
-.thumb-img.is-loaded {
+/* The whole grid appears at once (see ThumbGrid), not image by image */
+.thumb-grid {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.thumb-grid.is-ready {
   opacity: 1;
 }
 
-.thumb-img.is-loaded:hover {
+.thumb-img:hover {
   opacity: 0.85;
   transform: scale(1.025);
 }

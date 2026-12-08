@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ARTWORKS } from '../constants';
-import GalleryItem from '../components/GalleryItem';
+import ThumbGrid from '../components/ThumbGrid';
+import { preload } from '../lib/images';
 import Lightbox from '../components/Lightbox';
 
 interface GalleryProps {
@@ -57,6 +58,14 @@ const Gallery: React.FC<GalleryProps> = ({ type }) => {
 
   const selectedArt = selectedIndex !== null ? artworks[selectedIndex] : null;
 
+  // Full-size images load only when opened; fetch the ones either side too,
+  // so stepping through the lightbox doesn't wait.
+  useEffect(() => {
+    if (selectedIndex === null || artworks.length < 2) return;
+    const n = artworks.length;
+    preload([artworks[(selectedIndex + 1) % n].imageUrl, artworks[(selectedIndex - 1 + n) % n].imageUrl], { priority: true });
+  }, [selectedIndex, artworks]);
+
 
   return (
     <div id="cat_main">
@@ -64,16 +73,7 @@ const Gallery: React.FC<GalleryProps> = ({ type }) => {
       <div id="cat_right" className="flex-1">
         <h1 className="sr-only">Works</h1>
         {artworks.length > 0 ? (
-          <div id="ss_thumbs">
-            {artworks.map((art, idx) => (
-              <GalleryItem 
-                key={art.id} 
-                art={art} 
-                index={idx}
-                onExpand={setSelectedIndex} 
-              />
-            ))}
-          </div>
+          <ThumbGrid key={effectiveType} artworks={artworks} onExpand={setSelectedIndex} />
         ) : (
           <div className="flex flex-col items-start pt-4">
             <p className="text-[#bdbdbd] font-bold uppercase tracking-widest text-sm">

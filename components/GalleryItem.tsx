@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { thumbFor } from "../lib/images";
 
 interface GalleryItemProps {
   art: {
@@ -15,7 +16,6 @@ interface GalleryItemProps {
 
 const GalleryItem: React.FC<GalleryItemProps> = ({ art, index, onExpand }) => {
   const [hasError, setHasError] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
 
   return (
     <div className="thumb-obj w-full max-w-[220px]">
@@ -30,15 +30,14 @@ const GalleryItem: React.FC<GalleryItemProps> = ({ art, index, onExpand }) => {
           <div className="thumb-fallback">IMAGE UNAVAILABLE</div>
         ) : (
           <img
-            src={art.imageUrl}
+            src={thumbFor(art.imageUrl)}
             alt={art.title ? `${art.title} by Jesus Carveros` : 'Artwork by Jesus Carveros'}
-            className={`thumb-img${isLoaded ? ' is-loaded' : ''}`}
-            loading="lazy"
+            className="thumb-img"
+            loading="eager"
             decoding="async"
             sizes="(max-width: 480px) calc(50vw - 24px), 220px"
             width={220}
             height={220}
-            onLoad={() => setIsLoaded(true)}
             onError={() => setHasError(true)}
           />
         )}

@@ -41,8 +41,61 @@
       "email": "jesuscarveros@gmail.com"
     }
     </script>
+
+    <!-- Loading screen: home page only, once per browser session (see lib/loader.ts) -->
+    <style>
+      #jc-loader {
+        position: fixed; inset: 0; z-index: 10000;
+        background: #fff;
+        display: none; align-items: center; justify-content: center;
+        transition: opacity 0.6s ease;
+      }
+      html.jc-loading #jc-loader { display: flex; }
+      html.jc-loading body { overflow: hidden; }
+      #jc-loader.is-done { opacity: 0; pointer-events: none; }
+      .jc-loader-inner { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+      .jc-loader-name {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: 18px; font-weight: 700; letter-spacing: 0.15em;
+        text-transform: uppercase; color: #888; line-height: 1;
+        margin: 0; white-space: nowrap;
+      }
+      .jc-loader-name span { opacity: 0; animation: jcLetter 0.5s ease forwards; }
+      .jc-loader-bar { position: relative; width: 140px; height: 1px; background: #e6e6e6; overflow: hidden; }
+      .jc-loader-bar::after {
+        content: ""; position: absolute; top: 0; left: 0; height: 100%; width: 40%;
+        background: #000; transform: translateX(-100%);
+        animation: jcSweep 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.7s infinite;
+      }
+      @keyframes jcLetter { to { opacity: 1; } }
+      @keyframes jcSweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) {
+        .jc-loader-name span { animation: none; opacity: 1; }
+        .jc-loader-bar::after { animation: none; width: 100%; transform: none; background: #bbb; }
+      }
+      @media (max-width: 768px) { .jc-loader-name { font-size: 15px; } }
+    </style>
+    <script>
+      (function () {
+        try {
+          var h = location.hash;
+          var isHome = h === '' || h === '#' || h === '#/';
+          if (isHome && !sessionStorage.getItem('jcLoaded')) {
+            document.documentElement.classList.add('jc-loading');
+            // Safety net: never leave the screen up if the site fails to start.
+            setTimeout(function () { document.documentElement.classList.remove('jc-loading'); }, 9000);
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
+    <div id="jc-loader" role="status" aria-label="Loading">
+      <div class="jc-loader-inner">
+        <p class="jc-loader-name" aria-hidden="true"><span style="animation-delay:0ms">J</span><span style="animation-delay:45ms">e</span><span style="animation-delay:90ms">s</span><span style="animation-delay:135ms">u</span><span style="animation-delay:180ms">s</span><span style="animation-delay:225ms">&nbsp;</span><span style="animation-delay:270ms">C</span><span style="animation-delay:315ms">a</span><span style="animation-delay:360ms">r</span><span style="animation-delay:405ms">v</span><span style="animation-delay:450ms">e</span><span style="animation-delay:495ms">r</span><span style="animation-delay:540ms">o</span><span style="animation-delay:585ms">s</span></p>
+        <div class="jc-loader-bar"></div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
   </body>
