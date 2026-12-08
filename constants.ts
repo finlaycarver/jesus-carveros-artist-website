@@ -1,15 +1,15 @@
 import { NavItem, SubNavEntry } from './types';
 
 export const NAVIGATION: NavItem[] = [
+  { id: 'nav-installations', label: 'Installations', path: '/installations', row: 1 },
   { id: 'nav-films', label: 'Films', path: '/films', row: 1 },
   { id: 'nav4', label: 'Exhibitions', path: '/exhibitions', row: 1 },
-  { id: 'nav2', label: 'Portraits', path: '/portraits', row: 1 },
   { id: 'nav9', label: 'Writings', path: '/writings', row: 1 },
-  { id: 'nav-radio', label: 'Radio', path: '/radio', row: 1 },
-  { id: 'nav5', label: 'Work', path: '/work', row: 2 },
+  { id: 'nav-recordings', label: 'Recordings', path: '/recordings', row: 1 },
+  { id: 'nav2', label: 'Portraits', path: '/portraits', row: 2 },
+  { id: 'nav-radio', label: 'Radio', path: '/radio', row: 2 },
   { id: 'nav1', label: 'Photographs', path: '/photographs', row: 2 },
   { id: 'nav-arch', label: 'Architecture', path: '/architecture', row: 2 },
-  { id: 'nav-recordings', label: 'Recordings', path: '/recordings', row: 2 },
   { id: 'nav10', label: 'Jesus', path: '/biography', row: 2 },
 ];
 
@@ -52,16 +52,16 @@ export const SUBNAV: Record<string, SubNavEntry> = {
     ],
     note: ['All portraits by Roderick Field'],
   },
-  '/work': {
+  '/installations': {
     items: [
-      { label: 'I Really Love', path: '/work/i-really-love' },
-      { label: 'But I Love You', path: '/work/but-i-love-you' },
-      { label: 'ADHD', path: '/work/adhd' },
-      { label: 'Be Present', path: '/work/be-present' },
-      { label: 'Me', path: '/work/me' },
-      { label: 'Punk Plates', path: '/work/punk-plates' },
-      { label: 'Trip', path: '/work/trip' },
-      { label: 'Being Born', path: '/work/being-born' },
+      { label: 'I Really Love', path: '/installations/i-really-love' },
+      { label: 'But I Love You', path: '/installations/but-i-love-you' },
+      { label: 'ADHD', path: '/installations/adhd' },
+      { label: 'Be Present', path: '/installations/be-present' },
+      { label: 'Me', path: '/installations/me' },
+      { label: 'Punk Plates', path: '/installations/punk-plates' },
+      { label: 'Trip', path: '/installations/trip' },
+      { label: 'Being Born', path: '/installations/being-born' },
     ],
   },
   '/photographs': {

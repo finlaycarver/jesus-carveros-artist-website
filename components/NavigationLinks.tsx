@@ -5,7 +5,7 @@ import { thumbFor, preload } from '../lib/images';
 
 const PATH_TO_ARTWORK_KEYS: Record<string, string[]> = {
   '/photographs': ['photographs'],
-  '/work': ['i-really-love', 'but-i-love-you', 'adhd', 'be-present', 'me', 'punk-plates', 'trip', 'being-born'],
+  '/installations': ['i-really-love', 'but-i-love-you', 'adhd', 'be-present', 'me', 'punk-plates', 'trip', 'being-born'],
   '/portraits': ['mexican-wrestler-one', 'mexican-wrestler-two', 'mexican-wrestler-three'],
   '/architecture': ['architecture-duneland', 'architecture-larkrise', 'architecture-tide-view'],
 };

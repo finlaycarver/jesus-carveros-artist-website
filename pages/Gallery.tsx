@@ -15,7 +15,7 @@ const Gallery: React.FC<GalleryProps> = ({ type }) => {
 
   const isRootPortraits = location.pathname === '/portraits';
   
-  const isRootWork = location.pathname === '/work';
+  const isRootWork = location.pathname === '/installations';
   
 
   let effectiveType = type;
@@ -25,15 +25,18 @@ const Gallery: React.FC<GalleryProps> = ({ type }) => {
   const artworks = ARTWORKS[effectiveType] || [];
 
   const GALLERY_LABELS: Record<string, string> = {
-    work: 'Works',
+    work: 'Installations',
     photographs: 'Photographs',
     portraits: 'Portraits',
     sculptures: 'Sculptures',
     'new-work': 'New Work',
   };
   useEffect(() => {
-    document.title = `${GALLERY_LABELS[type] ?? 'Works'} — Jesus Carveros`;
-  }, [type]);
+    const section = location.pathname.startsWith('/installations') ? 'Installations'
+      : location.pathname.startsWith('/portraits') ? 'Portraits'
+      : GALLERY_LABELS[type] ?? 'Works';
+    document.title = `${section} — Jesus Carveros`;
+  }, [type, location.pathname]);
 
   const nextImage = useCallback((e?: React.MouseEvent) => {
     e?.stopPropagation();

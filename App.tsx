@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { HashRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { NavigationLinks } from './components/NavigationLinks';
 import Contact from './pages/Contact';
 import Home from './pages/Home';
@@ -12,6 +12,11 @@ import Recordings from './pages/Recordings';
 import Films from "./pages/Films";
 import Radio from "./pages/Radio";
 import StructuralSubversion from "./pages/StructuralSubversion";
+
+const WorkRedirect: React.FC = () => {
+  const location = useLocation();
+  return <Navigate to={location.pathname.replace(/^\/work/, '/installations')} replace />;
+};
 
 const ScrollToTop: React.FC = () => {
   const location = useLocation();
@@ -56,15 +61,19 @@ const App: React.FC = () => {
             <Route path="/architecture/chandlers-reach" element={<Architecture />} />
             <Route path="/architecture/starvecrow" element={<Architecture />} />
             
-            <Route path="/work" element={<Gallery type="work" />} />
-            <Route path="/work/but-i-love-you" element={<Gallery type="but-i-love-you" isSubCategory />} />
-            <Route path="/work/adhd" element={<Gallery type="adhd" isSubCategory />} />
-            <Route path="/work/be-present" element={<Gallery type="be-present" isSubCategory />} />
-            <Route path="/work/me" element={<Gallery type="me" isSubCategory />} />
-            <Route path="/work/punk-plates" element={<Gallery type="punk-plates" isSubCategory />} />
-            <Route path="/work/trip" element={<Gallery type="trip" isSubCategory />} />
-            <Route path="/work/i-really-love" element={<Gallery type="i-really-love" isSubCategory />} />
-            <Route path="/work/being-born" element={<Gallery type="being-born" isSubCategory />} />
+            <Route path="/installations" element={<Gallery type="work" />} />
+            <Route path="/installations/but-i-love-you" element={<Gallery type="but-i-love-you" isSubCategory />} />
+            <Route path="/installations/adhd" element={<Gallery type="adhd" isSubCategory />} />
+            <Route path="/installations/be-present" element={<Gallery type="be-present" isSubCategory />} />
+            <Route path="/installations/me" element={<Gallery type="me" isSubCategory />} />
+            <Route path="/installations/punk-plates" element={<Gallery type="punk-plates" isSubCategory />} />
+            <Route path="/installations/trip" element={<Gallery type="trip" isSubCategory />} />
+            <Route path="/installations/i-really-love" element={<Gallery type="i-really-love" isSubCategory />} />
+            <Route path="/installations/being-born" element={<Gallery type="being-born" isSubCategory />} />
+
+            {/* Old "Work" links still work */}
+            <Route path="/work" element={<Navigate to="/installations" replace />} />
+            <Route path="/work/:slug" element={<WorkRedirect />} />
 
             <Route path="/portraits" element={<Gallery type="portraits" />} />
             <Route path="/portraits/mexican-wrestler-one" element={<Gallery type="mexican-wrestler-one" isSubCategory />} />
