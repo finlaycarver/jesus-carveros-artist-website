@@ -77,7 +77,7 @@ export const SUBNAV: Record<string, SubNavEntry> = {
   },
   '/biography': {
     items: [
-      { label: 'Bio', path: '/biography' },
+      { label: 'Approach', path: '/biography' },
       { label: 'Structural Subversion', path: '/biography/structural-subversion' },
       { label: 'Contact', path: '/biography/contact' },
     ],
